@@ -1,7 +1,6 @@
-# EXPERIMENT 10 – OPENING AND CLOSING OPERATIONS
-
-**Name:** DHIVYASHREE R  
-**Register Number:** 212225040077
+## EXPERIMENT 10 – OPENING AND CLOSING OPERATIONS
+## Name: DHIVYASHREE R  
+## Register Number:212225040077
 
 ## Aim
 
@@ -29,46 +28,59 @@ To implement Opening and Closing operations using Python and OpenCV.
 
 ## Program
 
-```python
+
 # Import the necessary packages
+```
 import cv2
 import numpy as np
 import matplotlib.pyplot as plt
+```
 
 # Create a blank image
+```
 image = np.zeros((500, 500, 3), dtype=np.uint8)
-
+```
 # Create the Text using cv2.putText
+```
 font = cv2.FONT_HERSHEY_SIMPLEX
 
 cv2.putText(image, 'DHIVYASHREE R',
             (100, 250), font, 1,
             (255, 255, 255), 2, cv2.LINE_AA)
+```
 
 # Create the structuring element
+```
 kernel = np.ones((3, 3), np.uint8)
-
+```
 # Display the input image
+```
 plt.imshow(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
 plt.title("Input Image with Text")
 plt.axis('off')
 plt.show()
+```
 
 # Use Opening operation
+```
 opened_image = cv2.morphologyEx(
     image, cv2.MORPH_OPEN, kernel)
-
+```
 # Display the result of Opening
+```
 plt.imshow(cv2.cvtColor(opened_image, cv2.COLOR_BGR2RGB))
 plt.title("Opening Operation")
 plt.axis('off')
 plt.show()
-
+```
 # Use Closing Operation
+```
 closed_image = cv2.morphologyEx(
     image, cv2.MORPH_CLOSE, kernel)
+```
 
 # Display the result of Closing
+```
 plt.imshow(cv2.cvtColor(closed_image, cv2.COLOR_BGR2RGB))
 plt.title("Closing Operation")
 plt.axis('off')
